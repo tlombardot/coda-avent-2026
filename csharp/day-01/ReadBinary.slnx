@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ReadBinary.Tests/ReadBinary.Tests.csproj" />
+  <Project Path="ReadBinary/ReadBinary.csproj" />
+</Solution>
