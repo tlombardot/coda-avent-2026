@@ -22,13 +22,17 @@ public class ReadBinary {
     }
 
     public String convertBinaryToText() {
-        String content = read().trim();
-        StringBuilder text = new StringBuilder();
-        for (int i = 0; i < content.length(); i += 8) {
-            String byteString = content.substring(i, i + 8);
-            int charCode = Integer.parseInt(byteString, 2);
-            text.append((char) charCode);
+        String content = read();
+        String[] byteStrings = content.split("\\s+");
+        byte[] bytes = new byte[byteStrings.length];
+        for (int i = 0; i < byteStrings.length; i++) {
+            bytes[i] = (byte) Integer.parseInt(byteStrings[i], 2);
         }
-        return text.toString();
+        return new String(bytes, StandardCharsets.UTF_8);
+    }
+
+    public static void main(String[] args) {
+        ReadBinary readBinary = new ReadBinary(args[0]);
+        System.out.println(readBinary.convertBinaryToText());
     }
 }
