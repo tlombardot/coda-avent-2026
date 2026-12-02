@@ -1,11 +1,11 @@
-﻿namespace ReadBinary.Tests;
+namespace ReadBinary.Tests;
 
 public class ReadBinaryTests
 {
     [Fact]
     void ReadFileisSameAsOriginal()
     {
-        ReadBinary readBinary = new ReadBinary();
+        ReadBinary readBinary = new ReadBinary("C:\\Users\\THOMA\\Documents\\Coda\\codadvent-starters\\csharp\\day-01\\message");
         String expected = """
                 01000011 01101000 01100101 01110010 11000010 10110111 01100101 00100000 01100001
                 01101101 01101001 11000010 10110111 01100101 00101100 00001010 00001010 01001100
@@ -121,7 +121,8 @@ public class ReadBinaryTests
                 01110101 01110100 01101001 01101110 01110011 00100000 00101000 01100101 01110100 
                 00100000 01101100 01100101 00100000 01010000 11000011 10101000 01110010 01100101 
                 00100000 01001110 01101111 11000011 10101011 01101100 00101001
-                """.Replace("\n", " ").Trim();;
+                """;
+        expected = System.Text.RegularExpressions.Regex.Replace(expected, @"\s+", " ").Trim();
         Assert.Equal(expected, readBinary.read());
     }
 }
