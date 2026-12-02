@@ -36,4 +36,11 @@ public class ReadBinary
         return new string(chars);
 
     }
+
+    public static void Main(string[] args)
+    {
+        ReadBinary readBinary = new ReadBinary(args[0]);
+        string result = readBinary.convertBinaryToString();
+        Console.WriteLine(result);
+    }
 }

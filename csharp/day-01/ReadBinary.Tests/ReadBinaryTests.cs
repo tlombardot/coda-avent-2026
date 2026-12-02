@@ -5,7 +5,7 @@ public class ReadBinaryTests
     [Fact]
     void ReadFileisSameAsOriginal()
     {
-        ReadBinary readBinary = new ReadBinary("C:\\Users\\THOMA\\Documents\\Coda\\codadvent-starters\\csharp\\day-01\\message");
+        ReadBinary readBinary = new ReadBinary("../../../../message");
         String expected = """
                 01000011 01101000 01100101 01110010 11000010 10110111 01100101 00100000 01100001
                 01101101 01101001 11000010 10110111 01100101 00101100 00001010 00001010 01001100
