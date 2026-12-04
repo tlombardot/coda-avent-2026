@@ -1,48 +1,16 @@
 # IDE / OS
 .idea/
 .vscode/
+.vs/
 *.iml
 .DS_Store
 
-# C
-build/
-cmake-build-*/
-
-# C#
+# C# (.NET)
 bin/
 obj/
 *.user
 TestResults/
 
-# Java / Kotlin (Maven)
+# Java (Maven)
 target/
 *.class
-
-# Scala (sbt)
-.bsp/
-.metals/
-.bloop/
-project/target/
-project/project/
-
-# PHP
-vendor/
-composer.lock
-.phpunit.result.cache
-.phpunit.cache/
-
-# TypeScript
-node_modules/
-dist/
-coverage/
-
-# Python
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-venv/
-*.egg-info/
-
-# Rust
-Cargo.lock
