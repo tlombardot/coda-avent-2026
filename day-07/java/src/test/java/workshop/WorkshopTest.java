@@ -2,15 +2,14 @@ package workshop;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.time.Clock;
 
-import workshop.event.WorkshopEvent;
-
+import static java.lang.System.lineSeparator;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.time.Instant;
+import java.time.LocalDateTime;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import org.approvaltests.Approvals;
 
 class WorkshopTest {
     private static final String TIKO = "Tiko";
@@ -21,13 +20,11 @@ class WorkshopTest {
 
     @BeforeEach
     void setUp() {
-        this.workshop = new Workshop(Clock.fixed(Instant.parse("2026-12-07T10:00:00Z"), java.time.ZoneId.systemDefault()));
+        this.workshop = new Workshop(new FakeTimer(LocalDateTime.of(2026,12,7,7,45,37)));
     }
 
     @Test
-    void timeline_should_be_correct_time() {
-        
-
+    void timeline_should_contain_all_business_events() {
         workshop.login(TIKO);
         workshop.assemble(TIKO, 1, "train");
         workshop.login(LUMA);
@@ -36,8 +33,7 @@ class WorkshopTest {
         workshop.repair(BRUM, "traîneau");
         workshop.logout(TIKO);
 
-        var verify = workshop.events().stream().map(WorkshopEvent::timestamp).toList();
-        verify.forEach(timestamp -> assertThat(timestamp).isAfter("2026-12-07T10:00:00"));
+        assertEquals(7, workshop.events().size());
     }
 
     @Test
@@ -54,5 +50,29 @@ class WorkshopTest {
         assertTrue(lines.get(0).contains("Tiko s’est connecté"));
         assertTrue(lines.get(1).contains("Tiko a assemblé 1 train"));
         assertTrue(lines.get(2).contains("Tiko s’est déconnecté"));
+    }
+
+    @Test
+    void timeline_should_be_time_correct() throws InterruptedException{
+        workshop.login(LUMA);
+        Thread.sleep(1000);
+        workshop.repair(BRUM, "traîneau");
+        workshop.login(TIKO);
+        Thread.sleep(1000);
+        workshop.assemble(TIKO, 1, "train");
+        workshop.logout(TIKO);
+
+        Approvals.verify(formatedEvent());
+
+    }
+
+    private String formatedEvent() {
+        return String.join(
+            lineSeparator(),
+            workshop.events()
+                    .stream()
+                    .map(Object::toString)
+                    .toList()
+            );
     }
 }
