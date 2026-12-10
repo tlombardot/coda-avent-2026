@@ -34,7 +34,12 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 ├── day-07/
 │   ├── README.md
 │   └── java/     # Solution Java (Java 25 / JUnit 5 / ApprovalTests)
-└── day-08/
+├── day-08/
+│   ├── README.md
+│   └── example-mapping.md
+└── day-09/
+    ├── README.md
+    └── java/     # Solution Java (Java 25 / JUnit 5)
 ```
 
 ---
@@ -51,6 +56,8 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 | **Day 05** | Chapitre 5 — Un classement sous influence | Requête classement elfes | SQL *(à venir)* | [day-05/](day-05/README.md) |
 | **Day 06** | Chapitre 6 — Un système trop fragile… | Système `GQS` | *(à venir)* | [day-06/](day-06/README.md) |
 | **Day 07** | Chapitre 7 — Une disparition ? | `workshops` | Java | [day-07/](day-07/README.md) |
+| **Day 08** | Chapitre 8 — Les températures fracturées | `example-mapping` | Markdown | [day-08/](day-08/README.md) |
+| **Day 09** | Chapitre 9 — Le détecteur de portails | `portal-detector` | Java | [day-09/](day-09/README.md) |
 
 ---
 
@@ -118,6 +125,22 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 - **Détails** : [day-07/README.md](day-07/README.md)
 - **Implémentation** :
   - [`day-07/java/`](day-07/java)
+
+### Day 08 — Chapitre 8 : Les températures fracturées (`example-mapping`)
+
+- **Contexte** : Les capteurs thermiques remontent des séquences de trois mesures associées à 5 états supposés (`DORMANT`, `RÉVEIL`, `OUVERTURE`, `STABLE`, `DANGER`).
+- **Mission** : Formaliser les règles, exemples concrets et zones d'incertitude via l'**Example Mapping** à partir des 5 User Stories, sans coder.
+- **Détails** : [day-08/README.md](day-08/README.md)
+- **Livrable** :
+  - [`day-08/example-mapping.md`](day-08/example-mapping.md)
+
+### Day 09 — Chapitre 9 : Le détecteur de portails (`portal-detector`)
+
+- **Contexte** : Suite à l'Example Mapping du Chapitre 8, les lutins ont formalisé les règles permettant de classer les séquences de températures en 5 états (`DORMANT`, `RÉVEIL`, `OUVERTURE`, `STABLE`, `DANGER`).
+- **Mission** : Lire le fichier `measures`, détecter l'état de chaque séquence et compter le nombre de séquences par état.
+- **Détails** : [day-09/README.md](day-09/README.md)
+- **Implémentation** :
+  - [`day-09/java/`](day-09/java)
 
 ---
 

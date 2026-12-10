@@ -2,13 +2,10 @@ package workshop;
 
 import workshop.event.*;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import static java.time.LocalDateTime.now;
-import static workshop.TimeFormatter.c;
 
 public class Workshop {
     private final List<WorkshopEvent> events = new ArrayList<>();
