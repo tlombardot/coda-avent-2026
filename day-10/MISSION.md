@@ -19,6 +19,8 @@ grep "DANGER" surveillance.log | cut -d " " -f 2 | sort -u
 grep -c "DANGER" surveillance.log
 ```
 
+*Repartition par zone*
+
 ```shell
 grep "DANGER" surveillance.log | cut -d " " -f 2 | sort | uniq -c | sort -rn
 ```
