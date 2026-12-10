@@ -32,7 +32,7 @@ grep "DANGER" surveillance.log | sort | head -n 1
 
 *Dernière apparition*
 ```shell
-grep "DANGER" surveillance.log | sort | head -n 1
+grep "DANGER" surveillance.log | sort | tail -n 1
 ```
 
 *Zones les plus instables*
