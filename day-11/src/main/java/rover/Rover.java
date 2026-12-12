@@ -2,8 +2,8 @@ package rover;
 
 public final class Rover {
 
-    private Direction direction;
-    private Position position;
+    private final Direction direction;
+    private final Position position;
 
     public Rover() {
         this(new Position(0, 0), Direction.NORTH);
@@ -17,47 +17,47 @@ public final class Rover {
 
     public Result execute(String commands) {
 
-        commands.chars()
+        Rover executeRover = commands.chars()
                 .mapToObj(c -> (char) c)
-                .forEach(this::toCommand);
+                .reduce(this, Rover::toCommand, (_, rover) -> rover);
 
-        String lastScan = commands.isEmpty() ? null : scan();
-        return new Result(getPosition(), direction.getValue(), lastScan);
+        String lastScan = commands.isEmpty() ? null : executeRover.scan();
+        return new Result(executeRover.getPosition(), executeRover.direction.getValue(), lastScan);
     }
 
-    private void toCommand(char command) {
-        switch (command){
+    private Rover toCommand(char command) {
+        return switch (command){
             case 'L' -> turnLeft();
             case 'R' -> turnRight();
             case 'M' -> moveForward();
             case 'B' -> moveBackward();
             case 'T' -> teleport();
-            default -> { /* Ignore unknown commands */ }
-        }
+            default -> this;
+        };
     }
 
-    public void turnLeft() {
-        direction = direction.turnLeft();
+    public Rover turnLeft() {
+        return new Rover(position, direction.turnLeft());
     }
 
-    public void turnRight() {
-        direction = direction.turnRight();
+    public Rover turnRight() {
+        return new Rover(position, direction.turnRight());
     }
 
-    public void moveForward() {
-        this.position = position.move(direction, 1);
+    public Rover moveForward() {
+        return new Rover(position.move(direction, 1), direction);
     }
 
-    public void moveBackward() {
-        this.position = position.move(direction, -1);
+    public Rover moveBackward() {
+        return new Rover(position.move(direction, -1), direction);
     }
 
     public String scan() {
         return position.isSafe() ? "SAFE" : "DANGER";
     }
 
-    public void teleport() {
-        this.position = new Position(0, 0);
+    public Rover teleport() {
+        return new Rover(new Position(0, 0), direction);
     }
 
     public Position getPosition() {
