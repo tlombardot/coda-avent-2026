@@ -37,9 +37,15 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 ├── day-08/
 │   ├── README.md
 │   └── example-mapping.md
-└── day-09/
-    ├── README.md
-    └── java/     # Solution Java (Java 25 / JUnit 5)
+├── day-09/
+│   ├── README.md
+│   └── java/     # Solution Java (Java 25 / JUnit 5)
+├── day-10/
+│   ├── MISSION.md
+│   └── surveillance.log
+├── day-11/       # Solution Java (Java 25 / JUnit 5) — Rover immuable (CQS / Pure functions)
+└── day-14/       # Solution Java (Java 25 / JUnit 5 / JMH) — Validation & performance
+    └── README.md
 ```
 
 ---
@@ -58,6 +64,9 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 | **Day 07** | Chapitre 7 — Une disparition ? | `workshops` | Java | [day-07/](day-07/README.md) |
 | **Day 08** | Chapitre 8 — Les températures fracturées | `example-mapping` | Markdown | [day-08/](day-08/README.md) |
 | **Day 09** | Chapitre 9 — Le détecteur de portails | `portal-detector` | Java | [day-09/](day-09/README.md) |
+| **Day 10** | Chapitre 10 — La traque | Commandes Unix (`surveillance.log`) | Shell / Unix | [day-10/](day-10/MISSION.md) |
+| **Day 11** | Chapitre 11 — Wall-U | `rover` | Java | [day-11/](day-11/) |
+| **Day 14** | Chapitre 14 — Une histoire de performance… | `authentication` | Java / JMH | [day-14/](day-14/README.md) |
 
 ---
 
@@ -141,6 +150,28 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 - **Détails** : [day-09/README.md](day-09/README.md)
 - **Implémentation** :
   - [`day-09/java/`](day-09/java)
+
+### Day 10 — Chapitre 10 : La traque (`surveillance.log`)
+
+- **Contexte** : L'Upside Down perturbe tout programme complexe ou persistant ; seules les commandes Unix stateless (`grep`, `cut`, `sort`, `uniq`, `wc`, `head`, `tail`) restent fiables.
+- **Mission** : Fournir les commandes Unix permettant d'identifier les ouvertures (`DANGER`), localiser les zones impactées, mesurer l'ampleur et analyser la chronologie dans `surveillance.log`.
+- **Livrable** :
+  - [`day-10/MISSION.md`](day-10/MISSION.md)
+
+### Day 11 — Chapitre 11 : Wall-U (`rover`)
+
+- **Contexte** : Le rover d'exploration envoyé dans l'Upside Down a un comportement non déterministe à cause d'effets de bord cachés (ex. `getPosition()` qui modifie `x`) et d'un mélange entre commandes et lectures.
+- **Mission** : Purifier le code du rover en appliquant le principe **CQS** et des **fonctions pures** (`Rover`, `Position` et `Direction` immuables) jusqu'à faire passer `RoverTruthTests` au vert.
+- **Implémentation** :
+  - [`day-11/`](day-11/)
+
+### Day 14 — Chapitre 14 : Une histoire de performance… (`authentication`)
+
+- **Contexte** : La validation des codes d'authentification du traîneau (`ELF-XX00-XX00-XX00[X|Z]`) est appelée des millions de fois par minute mais souffre de boucles redondantes et d'une forte complexité cognitive.
+- **Mission** : Refactorer `Sleigh.isValidCode` avec une regex pré-compilée et le contrôle de parité de la somme des chiffres, valider les **`499 718`** codes valides du fichier `codes`, et mesurer les performances avec **JMH**.
+- **Détails** : [day-14/README.md](day-14/README.md)
+- **Implémentation** :
+  - [`day-14/`](day-14/)
 
 ---
 
