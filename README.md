@@ -44,6 +44,11 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 │   ├── MISSION.md
 │   └── surveillance.log
 ├── day-11/       # Solution Java (Java 25 / JUnit 5) — Rover immuable (CQS / Pure functions)
+├── day-12/       # Page 404 & Web Component <liminal-404> (Backrooms × Stanley Parable)
+│   ├── README.md
+│   ├── index.html
+│   ├── styles.css
+│   └── liminal-404.js
 └── day-14/       # Solution Java (Java 25 / JUnit 5 / JMH) — Validation & performance
     └── README.md
 ```
@@ -66,6 +71,7 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 | **Day 09** | Chapitre 9 — Le détecteur de portails | `portal-detector` | Java | [day-09/](day-09/README.md) |
 | **Day 10** | Chapitre 10 — La traque | Commandes Unix (`surveillance.log`) | Shell / Unix | [day-10/](day-10/MISSION.md) |
 | **Day 11** | Chapitre 11 — Wall-U | `rover` | Java | [day-11/](day-11/) |
+| **Day 12** | Chapitre 12 — 404 : Mind Flayer not found | `<liminal-404>` | HTML / CSS / Web Component | [day-12/](day-12/README.md) |
 | **Day 14** | Chapitre 14 — Une histoire de performance… | `authentication` | Java / JMH | [day-14/](day-14/README.md) |
 
 ---
@@ -164,6 +170,14 @@ Chaque dossier principal correspond à un jour (`day-XX/`), contient son propre 
 - **Mission** : Purifier le code du rover en appliquant le principe **CQS** et des **fonctions pures** (`Rover`, `Position` et `Direction` immuables) jusqu'à faire passer `RoverTruthTests` au vert.
 - **Implémentation** :
   - [`day-11/`](day-11/)
+
+### Day 12 — Chapitre 12 : 404 : Mind Flayer not found (`<liminal-404>`)
+
+- **Contexte** : Le Mind Flayer s'attarde et perd prise face à une page `404` ludique, absurde et encapsulée dans un **Web Component** hermétique.
+- **Mission** : Créer la page `404` du rover avec un Web Component encapsulé (`Shadow DOM` fermé) sans exposer aucune donnée exploitable — ici sous la forme d'un escape game méta mêlant *The Backrooms* et *The Stanley Parable*.
+- **Détails** : [day-12/README.md](day-12/README.md)
+- **Implémentation** :
+  - [`day-12/index.html`](day-12/index.html)
 
 ### Day 14 — Chapitre 14 : Une histoire de performance… (`authentication`)
 
