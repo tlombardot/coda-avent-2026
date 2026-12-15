@@ -74,11 +74,21 @@
         #noiseBuf = null;
         #musicTimer = null;
         #stepIdx = 0;
-        #enabled = false;
+        #enabled = true;
         #mood = "liminal";
 
         get enabled() {
             return this.#enabled;
+        }
+
+        startIfEnabled(powered, room) {
+            if (!this.#enabled) return;
+            const alreadyRunning = this.#ctx && this.#ctx.state === "running" && this.#musicTimer !== null;
+            this.#ensureContext();
+            this.syncEnvironment(powered, room);
+            if (!alreadyRunning) {
+                this.#startMusicScheduler();
+            }
         }
 
         toggle(powered, room) {
@@ -589,6 +599,12 @@
             this.#grainCanvas = this.#createGrainTexture();
             this.#bindEvents();
             this.#renderUI();
+            this.#audio.startIfEnabled(this.#state.powered, this.#state.room);
+            const unlockAudio = () => {
+                this.#audio.startIfEnabled(this.#state.powered, this.#state.room);
+            };
+            window.addEventListener("pointerdown", unlockAudio, { once: true });
+            window.addEventListener("keydown", unlockAudio, { once: true });
             this.#say(
                 "Voici l'histoire d'un visiteur égaré sur une route introuvable. Assis au Poste 427, devant un terminal figé sur 404, il attendait sagement le retour d'un serveur qui n'avait jamais existé."
             );
@@ -617,7 +633,7 @@
                         <div class="topbar-group">
                             <span class="meta-chip" id="endings-chip">FINS 0/6</span>
                             <button type="button" class="top-btn" data-action="toggle-notes" id="btn-notes">CARNET (1)</button>
-                            <button type="button" class="top-btn" data-action="toggle-audio" id="btn-audio">AMBIANCE AUDIO : OFF</button>
+                            <button type="button" class="top-btn audio-on" data-action="toggle-audio" id="btn-audio">AMBIANCE AUDIO : ON</button>
                         </div>
                     </header>
 
