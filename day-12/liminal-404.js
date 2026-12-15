@@ -83,11 +83,22 @@
 
         startIfEnabled(powered, room) {
             if (!this.#enabled) return;
-            const alreadyRunning = this.#ctx && this.#ctx.state === "running" && this.#musicTimer !== null;
             this.#ensureContext();
-            this.syncEnvironment(powered, room);
-            if (!alreadyRunning) {
-                this.#startMusicScheduler();
+            if (!this.#ctx) return;
+
+            const activate = () => {
+                if (!this.#enabled) return;
+                this.#master.gain.setTargetAtTime(0.85, this.#ctx.currentTime, 0.18);
+                this.syncEnvironment(powered, room);
+                if (this.#musicTimer === null) {
+                    this.#startMusicScheduler();
+                }
+            };
+
+            if (this.#ctx.state === "suspended") {
+                this.#ctx.resume().then(activate).catch(() => {});
+            } else {
+                activate();
             }
         }
 
@@ -600,11 +611,14 @@
             this.#bindEvents();
             this.#renderUI();
             this.#audio.startIfEnabled(this.#state.powered, this.#state.room);
-            const unlockAudio = () => {
+            const unlockAudio = (e) => {
+                const path = e.composedPath ? e.composedPath() : [];
+                const audioBtn = this.#shadow.getElementById("btn-audio");
+                if (audioBtn && path.includes(audioBtn)) return;
                 this.#audio.startIfEnabled(this.#state.powered, this.#state.room);
             };
-            window.addEventListener("pointerdown", unlockAudio, { once: true });
-            window.addEventListener("keydown", unlockAudio, { once: true });
+            window.addEventListener("pointerdown", unlockAudio, { capture: true });
+            window.addEventListener("keydown", unlockAudio, { capture: true });
             this.#say(
                 "Voici l'histoire d'un visiteur égaré sur une route introuvable. Assis au Poste 427, devant un terminal figé sur 404, il attendait sagement le retour d'un serveur qui n'avait jamais existé."
             );
